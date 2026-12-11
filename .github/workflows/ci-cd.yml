@@ -31,7 +31,7 @@ jobs:
         run: npm test
 
   publicar-docker:
-    name: Publicar imagen en Docker Hub
+    name: Publicar imagen y desplegar en Render
     needs: pruebas
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -57,3 +57,8 @@ jobs:
           tags: |
             nelpascual/electiva2-hola-mundo:latest
             nelpascual/electiva2-hola-mundo:${{ github.sha }}
+
+      - name: Desplegar en Render
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
